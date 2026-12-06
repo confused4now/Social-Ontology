@@ -49,6 +49,8 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color
 .muted{color:var(--mute)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .opts button{justify-content:flex-start;text-align:start;min-height:56px;font-size:17px}
+.codes{grid-template-columns:minmax(0,1fr)}.codes button{flex-direction:column;align-items:flex-start;gap:2px}.codes code{font:800 clamp(16px,2.4vw,21px) "JetBrains Mono",monospace;overflow-wrap:anywhere}.codes small{font-weight:700;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;color:#fff}.facts small{display:block;color:#b9c0ff;font-weight:800;font-size:13px}.facts b{font:800 20px/1.2 "Baloo 2",sans-serif}.facts span{color:#dfe3ff;font-size:14px}.qm{color:#5a63b5}
 .opts button.ok{background:var(--mint);border-color:var(--mint);color:#08251a}
 .opts button.bad{background:var(--coral);border-color:var(--coral);color:#fff}
 .opts button:disabled{cursor:default;opacity:1}
@@ -87,7 +89,7 @@ textarea{min-height:90px;font-family:"JetBrains Mono",monospace;font-size:14px}
 .big{font:800 clamp(56px,12vw,110px)/1 "Baloo 2",sans-serif;color:var(--sun)}
 [hidden]{display:none!important}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.who svg{max-width:120px}.opts{grid-template-columns:minmax(0,1fr)}.lv button span{display:none}.pair{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.who svg{max-width:120px}.opts{grid-template-columns:minmax(0,1fr)}.lv button span{display:none}.pair{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
 </style>
 </head>
 <body>
@@ -102,34 +104,34 @@ textarea{min-height:90px;font-family:"JetBrains Mono",monospace;font-size:14px}
 
 <section id="v-home">
   <div class="band"><div class="wrap stage">
-    <div class="screen"><div class="label">Somebody made this password. Who are they?</div><div class="code" id="heroCode"></div><div class="label" id="heroWho">&nbsp;</div></div>
+    <div class="screen"><div class="label">Here is a person. What is their password?</div><div id="heroFacts"></div><div class="code" id="heroCode"></div></div>
     <div class="who" id="heroFace"></div>
   </div></div>
   <div class="main"><div class="wrap">
-    <p style="max-width:68ch;font-size:18px;margin-top:0">Every code is a tiny portrait. Someone who knows nothing about computers writes <b>jim2016icecreamgiraffe</b>: name, birth year, favourite things. A real hacker hides the same facts inside something like <b>x3n0m0r#-3@g/</b>. Read the code and work out who made it.</p>
+    <p style="max-width:68ch;font-size:18px;margin-top:0">Every code is a tiny portrait. Someone who knows nothing about computers writes <b>jim2016icecreamgiraffe</b>: name, birth year, favourite things. A real hacker hides the same facts inside something like <b>x3n0m0r#-3@g/</b>. You meet the person, then pick the password they would really make.</p>
     <div class="modes">
-      <div class="card mode"><h3>Play built-in codes</h3><div class="mini">p4t_1948_kn1tt1ng_c4ts</div><p class="muted">Crack five codes from our cast of characters, from easy newbies to elite hackers.</p><button class="go" data-go="play">Start a round</button></div>
-      <div class="card mode"><h3>Play a friend's code</h3><div class="mini">WHO1-eyJu…</div><p class="muted">Paste the share key a friend sent you and guess who they made.</p><button data-go="friend">Paste a key</button></div>
-      <div class="card mode"><h3>Make your code</h3><div class="mini">m1j#61-1ccrm/9rff</div><p class="muted">Describe yourself or a made-up person. We build the code, or you write your own.</p><button data-go="make">Make one</button></div>
+      <div class="card mode"><h3>Play built-in codes</h3><div class="mini">p4t_1948_kn1tt1ng_c4ts</div><p class="muted">Meet five people, from easy newbies to elite hackers, and guess each password.</p><button class="go" data-go="play">Start a round</button></div>
+      <div class="card mode"><h3>Play a friend's code</h3><div class="mini">WHO1-eyJu…</div><p class="muted">Paste the share key a friend sent you and guess their person's password.</p><button data-go="friend">Paste a key</button></div>
+      <div class="card mode"><h3>Make your code</h3><div class="mini">m1j#61-1ccrm/9rff</div><p class="muted">Describe yourself or a made-up person. We build their password, or you write your own, then a friend guesses it.</p><button data-go="make">Make one</button></div>
     </div>
   </div></div>
 </section>
 
 <section id="v-play" hidden>
   <div class="band"><div class="wrap stage">
-    <div class="screen"><div class="label" id="pLabel"></div><div class="code" id="pCode"></div><div class="legend" id="pLegend" hidden><span><i style="background:var(--sun)"></i>Name</span><span><i style="background:var(--coral)"></i>Birth year</span><span><i style="background:var(--mint)"></i>Likes</span><span><i style="background:var(--junk)"></i>Decoration</span></div></div>
+    <div class="screen"><div class="label" id="pLabel"></div><div id="pFacts"></div><div class="code" id="pCode"></div><div class="legend" id="pLegend" hidden><span><i style="background:var(--sun)"></i>Name</span><span><i style="background:var(--coral)"></i>Birth year</span><span><i style="background:var(--mint)"></i>Likes</span><span><i style="background:var(--junk)"></i>Decoration</span></div></div>
     <div class="who" id="pFace"></div>
   </div></div>
   <div class="main"><div class="wrap grid">
     <div id="pBody"></div>
     <aside class="card">
       <div class="stats">
-        <div class="stat"><small>Code</small><b id="sRound"></b></div>
+        <div class="stat"><small>Person</small><b id="sRound"></b></div>
         <div class="stat"><small>Score</small><b id="sScore"></b></div>
-        <div class="stat"><small>Right answers</small><b id="sRight"></b></div>
+        <div class="stat"><small>Guessed right</small><b id="sRight"></b></div>
         <div class="stat"><small>Best score</small><b id="sBest"></b></div>
       </div>
-      <p class="muted" style="font-size:14px;margin-bottom:0">Harder codes are worth more. A hint halves that question's points.</p>
+      <p class="muted" style="font-size:14px;margin-bottom:0">Harder passwords are worth more (60 to 140). A hint halves the points.</p>
     </aside>
   </div></div>
 </section>
@@ -166,13 +168,13 @@ textarea{min-height:90px;font-family:"JetBrains Mono",monospace;font-size:14px}
 </section>
 
 <section id="v-friend" hidden>
-  <div class="band"><div class="wrap"><h2>Play a friend's code</h2><p style="margin:8px 0 0;max-width:60ch">Paste one share key, or several (one per line) to play them in a row.</p></div></div>
+  <div class="band"><div class="wrap"><h2>Play a friend's code</h2><p style="margin:8px 0 0;max-width:60ch">Paste one share key, or several (one per line). You meet each person and guess their password.</p></div></div>
   <div class="main"><div class="wrap" style="max-width:760px">
     <div class="card">
       <label for="kIn" style="margin-top:0">Share key</label>
       <textarea id="kIn" placeholder="WHO1-..."></textarea>
       <div class="err" id="kErr"></div>
-      <div class="row"><button class="go" id="kGo">Crack it</button><button id="kTry">Try an example key</button></div>
+      <div class="row"><button class="go" id="kGo">Meet them</button><button id="kTry">Try an example key</button></div>
     </div>
   </div></div>
 </section>
@@ -258,43 +260,61 @@ window.addEventListener('hashchange',show);
 
 /* hero */
 let hi=0;const heroOrder=shuffle(ROSTER).sort((a,b)=>a.t-b.t);
-function hero(){const p=heroOrder[hi++%heroOrder.length];$('#heroCode').innerHTML=strip(p,false);$('#heroFace').innerHTML=face(p,true);$('#heroWho').innerHTML='&nbsp;';setTimeout(()=>{$('#heroCode').classList.remove('plain');$('#heroCode').innerHTML=strip(p,true);$('#heroFace').innerHTML=face(p)+`<b>${esc(p.n)}</b><span>${p.a} · ${LV[p.t-1][0]}</span>`;$('#heroWho').textContent=`${p.n}, age ${p.a}, likes ${p.l.join(' and ')}`},2600)}
-hero();setInterval(()=>{if(!$('#v-home').hidden)hero()},5200);
+const facts=p=>`<div class="facts"><div><small>Name</small><b>${esc(p.n)}</b></div><div><small>Age</small><b>${p.a}</b> <span>born ${YEAR-p.a}</span></div><div><small>Computers</small><b>${LV[p.t-1][0]}</b></div><div><small>Likes</small><b>${p.l.map(esc).join(', ')}</b></div></div>`;
+const blank='<span class="qm">? ? ? ? ? ?</span>';
+function hero(){const p=heroOrder[hi++%heroOrder.length];$('#heroFacts').innerHTML=facts(p);$('#heroFace').innerHTML=face(p);$('#heroCode').innerHTML=blank;setTimeout(()=>{$('#heroCode').innerHTML=strip(p,true)},2200)}
+hero();setInterval(()=>{if(!$('#v-home').hidden)hero()},5600);
 
-/* game */
+/* game: see the person, pick their password */
 let G=null;let best=store.get('wbc-best',0);
-const QS=['n','a','l','t'];
-function startRun(list,title){G={list,title,i:0,q:0,score:0,right:0,asked:0};newCode()}
-function newCode(){const p=G.list[G.i];G.p=p;G.q=0;G.hit=0;G.used=false;G.like=p.l[Math.floor(Math.random()*p.l.length)];G.opts=QS.map(k=>makeOpts(p,k));G.done=false;G.ans=null;G.hint=false}
-function makeOpts(p,k){
- if(k=='n')return shuffle([p.n,...shuffle(NAMES.filter(x=>clean(x)!=clean(p.n))).slice(0,3)]).map(x=>({v:x,ok:x==p.n,t:x}));
- if(k=='a'){const s=new Set([p.a]);for(const d of shuffle([-14,-9,-6,-4,-3,3,4,6,9,14,21,30]))if(s.size<4&&p.a+d>=4&&p.a+d<=100)s.add(p.a+d);return shuffle([...s]).map(a=>({v:a,ok:a==p.a,t:`${a}, born ${YEAR-a}`}))}
- if(k=='l'){const own=p.l.map(clean);return shuffle([G.like,...shuffle(LIKES.filter(x=>!own.includes(clean(x)))).slice(0,3)]).map(x=>({v:x,ok:x==G.like,t:x}))}
- return LV.map((l,i)=>({v:i+1,ok:i+1==p.t,t:`${i+1}. ${l[0]}`}))}
-const QTEXT={n:'Whose code is this?',a:'How old are they?',l:'Which of these do they like?',t:'How good are they with computers?'};
-const worth=()=>50+25*(G.p.t-1);
-function hintText(){const p=G.p,k=QS[G.q];if(k=='t')return'Plain words means a Newbie. Capitals = Learner. Number swaps and underscores = Gamer. Backwards words and symbols = Hacker. Chopped, shuffled chaos = Elite.';
- if(!p.c)return TIPS[p.t][k=='a'?'y':k];
- if(k=='n')return`Their name starts with “${esc(p.n[0].toUpperCase())}”.`;if(k=='a')return`They were born in the ${Math.floor((YEAR-p.a)/10)*10}s.`;return`It starts with “${esc(G.like[0])}”.`}
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+function decoys(p){
+ const C=codeOf(p),seen=new Set([C]),out=[];
+ const add=(c,why)=>{if(c&&out.length<3&&!seen.has(c)){seen.add(c);out.push({c,why})}};
+ const ages=shuffle([-13,-8,-5,-3,3,5,8,13]).map(d=>p.a+d).filter(a=>a>=3&&a<=110);
+ const nn=pickR(NAMES.filter(x=>clean(x)!=clean(p.n)&&clean(x)[0]!=clean(p.n)[0]));
+ const own=p.l.map(clean),nl=pickR(LIKES.filter(x=>!own.includes(clean(x)))),li=Math.floor(Math.random()*p.l.length);
+ const whyY=a=>`Wrong birth year: that one says ${YEAR-a}, but ${p.n} was born in ${YEAR-p.a}.`,whyN=`That's ${nn}'s name hiding in there, not ${p.n}'s.`,whyL=`${p.n} doesn't like ${nl}.`;
+ const tries=[];
+ if(!p.c){
+  const b=k=>codeOf(Object.assign({},p,k));
+  const t2=p.t==1?2:p.t==5?4:p.t+(Math.random()<.5?-1:1);
+  const l2=p.l.slice();l2[li]=nl;
+  tries.push([b({a:ages[0]}),whyY(ages[0])],[b({l:l2}),whyL],[b({t:t2}),`${t2>p.t?'Too fancy':'Too simple'} for a ${LV[p.t-1][0]}: that's how a ${LV[t2-1][0]} writes.`],[b({n:nn}),whyN]);
+  tries.push(...shuffle(tries.splice(0)));ages.slice(1).forEach(a=>tries.push([b({a}),whyY(a)]));
+ }else{
+  const low=C.toLowerCase();
+  const rep=(f,t)=>{const i=f?low.indexOf(f):-1;if(i<0)return null;const o=C.slice(i,i+f.length);return C.slice(0,i)+(/[A-Z]/.test(o[0])?cap(t):t)+C.slice(i+f.length)};
+  const yr=String(YEAR-p.a),y2=String(YEAR-ages[0]);
+  tries.push([rep(yr,y2)||rep(yr.slice(2),y2.slice(2)),whyY(ages[0])],[rep(clean(p.n),clean(nn)),whyN],...p.l.map(l=>[rep(clean(l),clean(nl)),whyL]));
+  tries.push(...shuffle([[C.replace(/\d/g,d=>(+d+3)%10),'Close, but the numbers are wrong.'],[rev(C),"That's their password backwards!"],[C.replace(/[a-z]/i,c=>c==c.toLowerCase()?c.toUpperCase():c.toLowerCase()),'Close, but one capital letter is wrong.'],[/[^a-z0-9]$/i.test(C)?C.slice(0,-1):C+'!','Close, but the ending is different.'],[C.slice(1)+C[0],'Close, but the first letter moved to the end.']]));
+ }
+ tries.forEach(([c,w])=>add(c,w));
+ return out;
+}
+function startRun(list,title){G={list,title,i:0,score:0,right:0,asked:0};newPerson()}
+function newPerson(){const p=G.list[G.i];G.p=p;G.ans=null;G.hint=false;G.opts=shuffle([{c:codeOf(p),ok:true},...decoys(p)])}
+const worth=()=>40+20*G.p.t;
 function renderPlay(){
  if(!G)return;const p=G.p;
- $('#pLabel').textContent=`${G.title} · code ${G.i+1} of ${G.list.length}`;
  $('#sRound').textContent=`${G.i+1}/${G.list.length}`;$('#sScore').textContent=G.score;$('#sRight').textContent=`${G.right}/${G.asked}`;$('#sBest').textContent=best;
- if(G.end){$('#pCode').innerHTML=`<span class="big">${G.score}</span>`;$('#pLegend').hidden=true;$('#pFace').innerHTML='';
-  $('#pBody').innerHTML=`<div class="card"><h2>${G.score>=best&&G.score>0?'New best score!':'Round over'}</h2><p>You got <b>${G.right} of ${G.asked}</b> answers right and scored <b>${G.score}</b> points. Your best is ${best}.</p><div class="row"><button class="go" data-go="play">Play another round</button><button data-go="make">Make your own code</button></div></div>`;return}
- const code=$('#pCode');if(code.dataset.k!=G.i+'|'+G.done){code.dataset.k=G.i+'|'+G.done;code.innerHTML=strip(p,G.done)}
- $('#pLegend').hidden=!(G.done&&!p.c);
- $('#pFace').innerHTML=G.done?face(p)+`<b>${esc(p.n)}</b><span>${p.a} · ${LV[p.t-1][0]}</span>`:face(p,true);
- if(G.done){const sg=segs(p);
-  $('#pBody').innerHTML=`<div class="card"><h2>It was ${esc(p.n)}!</h2><p style="margin-bottom:0">${esc(p.n)} is ${p.a} (born ${YEAR-p.a}), computer level <b>${LV[p.t-1][0]}</b>, and likes ${p.l.map(esc).join(', ')}. You got <b>${G.hit} of 4</b> on this code.</p>`+
-  (sg?`<table><thead><tr><th>Piece</th><th>What it means</th></tr></thead><tbody>${sg.filter(s=>s.k!='j').map(s=>`<tr><td><code class="k-${s.k}">${esc(s.t)}</code></td><td>${esc(s.src)} <span class="muted">· ${esc(s.how)}</span></td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(p.n)} wrote this code by hand.</p>`)+
-  `<div class="row"><button class="go" id="pNext">${G.i+1<G.list.length?'Next code':'See my score'}</button></div></div>`;
-  $('#pNext').onclick=()=>{if(G.i+1<G.list.length){G.i++;newCode()}else{G.end=true;if(G.score>best){best=G.score;store.set('wbc-best',best)}}renderPlay();window.scrollTo(0,0)};return}
- const k=QS[G.q],o=G.opts[G.q];
- $('#pBody').innerHTML=`<div class="card"><p class="muted" style="margin:0 0 4px;font-weight:800">Question ${G.q+1} of 4 · worth ${G.hint?worth()/2:worth()}</p><h2>${QTEXT[k]}</h2><div class="opts">${o.map((x,i)=>`<button data-i="${i}" ${G.ans!=null?'disabled':''} class="${G.ans!=null?(x.ok?'ok':i==G.ans?'bad':''):''}">${esc(x.t)}</button>`).join('')}</div>${G.hint?`<div class="hint">${hintText()}</div>`:''}<div class="feedback" aria-live="polite">${G.ans==null?'':o[G.ans].ok?'Correct!':'Not quite. The right answer is lit up.'}</div><div class="row">${G.ans==null?(G.hint?'':'<button id="pHint">Give me a hint</button>'):`<button class="go" id="pOn">${G.q<3?'Next question':'Reveal who it is'}</button>`}</div></div>`;
- document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(G.ans!=null)return;G.ans=+b.dataset.i;G.asked++;if(o[G.ans].ok){G.right++;G.hit++;G.score+=G.hint?worth()/2:worth()}renderPlay()});
- const h=$('#pHint');if(h)h.onclick=()=>{G.hint=true;renderPlay()};
- const n=$('#pOn');if(n)n.onclick=()=>{G.ans=null;G.hint=false;if(G.q<3)G.q++;else G.done=true;renderPlay()};
+ if(G.end){$('#pLabel').textContent=G.title;$('#pFacts').innerHTML='';$('#pCode').innerHTML=`<span class="big">${G.score}</span>`;$('#pLegend').hidden=true;$('#pFace').innerHTML='';
+  $('#pBody').innerHTML=`<div class="card"><h2>${G.score>=best&&G.score>0?'New best score!':'Round over'}</h2><p>You guessed <b>${G.right} of ${G.asked}</b> passwords and scored <b>${G.score}</b> points. Your best is ${best}.</p><div class="row"><button class="go" data-go="play">Play another round</button><button data-go="make">Make your own person</button></div></div>`;return}
+ const done=G.ans!=null;
+ $('#pLabel').textContent=`${G.title} · person ${G.i+1} of ${G.list.length}`;
+ $('#pFacts').innerHTML=facts(p);$('#pFace').innerHTML=face(p)+`<b>${esc(p.n)}</b><span>${LV[p.t-1][1]}</span>`;
+ const code=$('#pCode'),key=G.i+'|'+done;if(code.dataset.k!=key){code.dataset.k=key;code.innerHTML=done?strip(p,true):blank}
+ $('#pLegend').hidden=!(done&&!p.c);
+ const sg=done&&segs(p),right=done&&G.opts[G.ans].ok;
+ $('#pBody').innerHTML=`<div class="card"><p class="muted" style="margin:0 0 4px;font-weight:800">Worth ${G.hint?worth()/2:worth()} points</p><h2>Which password did ${esc(p.n)} make?</h2>
+  <div class="opts codes">${G.opts.map((o,i)=>o.gone&&!done?'':`<button data-i="${i}" ${done?'disabled':''} class="${done?(o.ok?'ok':i==G.ans?'bad':''):''}"><code>${esc(o.c)}</code>${done&&!o.ok?`<small>${esc(o.why)}</small>`:''}</button>`).join('')}</div>
+  ${G.hint&&!done?`<div class="hint">Two wrong passwords are gone. Look for ${esc(p.n)}'s name, birth year and likes, written the ${LV[p.t-1][0]} way.</div>`:''}
+  <div class="feedback" aria-live="polite">${!done?'':right?`Correct! That's ${esc(p.n)}'s password.`:'Not quite. The real one is lit up green.'}</div>
+  ${sg?`<table><thead><tr><th>Piece</th><th>What it means</th></tr></thead><tbody>${sg.filter(s=>s.k!='j').map(s=>`<tr><td><code class="k-${s.k}">${esc(s.t)}</code></td><td>${esc(s.src)} <span class="muted">· ${esc(s.how)}</span></td></tr>`).join('')}</tbody></table>`:done?`<p class="muted">${esc(p.n)} wrote this password by hand.</p>`:''}
+  <div class="row">${done?`<button class="go" id="pNext">${G.i+1<G.list.length?'Next person':'See my score'}</button>`:G.hint?'':'<button id="pHint">Hint: remove two wrong ones</button>'}</div></div>`;
+ document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(G.ans!=null)return;G.ans=+b.dataset.i;G.asked++;if(G.opts[G.ans].ok){G.right++;G.score+=G.hint?worth()/2:worth()}renderPlay()});
+ const h=$('#pHint');if(h)h.onclick=()=>{G.hint=true;shuffle(G.opts.filter(o=>!o.ok)).slice(0,2).forEach(o=>o.gone=true);renderPlay()};
+ const n=$('#pNext');if(n)n.onclick=()=>{if(G.i+1<G.list.length){G.i++;newPerson()}else{G.end=true;if(G.score>best){best=G.score;store.set('wbc-best',best)}}renderPlay();window.scrollTo(0,0)};
 }
 
 /* maker */

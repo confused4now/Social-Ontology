@@ -2,17 +2,17 @@
 
 A browser game about passwords as personality portraits. Open `index.html` in any modern browser; there is no build step.
 
-Someone who knows nothing about computers makes a code like `jim2016icecreamgiraffe` (name, birth year, favourite things). A real hacker hides the same facts in something like `x3n0m0r#-3@g/`. You read the code and guess who made it.
+Someone who knows nothing about computers makes a code like `jim2016icecreamgiraffe` (name, birth year, favourite things). A real hacker hides the same facts in something like `x3n0m0r#-3@g/`. You meet a person (name, age, how good they are with computers, what they like) and pick the password they really made from four choices.
 
 ## Modes
 
-- **Play built-in codes:** five random codes from a cast of 16 characters, from Newbies to Elite hackers.
-- **Play a friend's code:** paste a share key (`WHO1-...`), or several on separate lines.
+- **Play built-in codes:** meet five random people from a cast of 16 characters, from Newbies to Elite hackers.
+- **Play a friend's code:** paste a share key (`WHO1-...`), or several on separate lines, and guess the password of the person your friend made.
 - **Make your code:** enter a name, age, computer level and up to three likes. The game builds the code live (use **Remix** for another version) or you can write your own. Then play it, save it, or copy the share key for a friend.
 
 ## How a round works
 
-Each code asks four questions: whose code is it, how old are they, what do they like, and how good are they with computers. Harder codes are worth more (50 to 150 points). A hint halves that question's points. After the four questions the person is revealed, with every piece of the code coloured and explained.
+Each person comes with four passwords. One is real. The others are near-misses, and each one gets one thing wrong: the wrong birth year, the wrong name, something they don't like, or a style that is too fancy or too simple for how good they are with computers. Harder people are worth more (60 to 140 points). The hint removes two wrong passwords but halves the points. After you choose, the real password is coloured piece by piece and every wrong one says what was wrong with it.
 
 ## Computer levels
 
