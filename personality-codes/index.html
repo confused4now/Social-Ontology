@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who's Behind the Code?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@600;800&display=swap">
+<style>
+/* VOICE: playful detective game for kids and grown-ups, short friendly lines.
+   IDEA: a password taped to a monitor - every code is a little portrait of the person who made it.
+   PICTURE: the code itself, huge on a dark screen, letters lighting up by what they reveal, beside a mystery face.
+   COLOUR and TYPE: cobalt band, coral accent, sunshine and mint segment colours; Baloo 2 titles, Nunito body, JetBrains Mono codes.
+   LAYOUT: modest top bar, full-width cobalt band holding the screen, then the question card and side panel; stacks under 700px. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4ff,#090c26);--ink:light-dark(#11143a,#eef0ff);--card:light-dark(#ffffff,#141944);--line:light-dark(#d5d9f6,#2a3172);--mute:light-dark(#575d8c,#a6abd8);--blue:light-dark(#2b3dff,#1f2bb8);--coral:#ff5a36;--sun:#ffd23f;--mint:#2fd08c;--screen:#0b0f3a;--junk:#8c93c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:clamp(26px,4vw,40px)}h3{font-size:21px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+.top h1 a{color:inherit;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.go{background:var(--coral);border-color:var(--coral);color:#fff}.go:hover{border-color:#11143a}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.band{background:var(--blue);color:#fff;padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:clamp(16px,3vw,36px);align-items:center}
+.screen{background:var(--screen);border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 14px 0 rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.08);min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.label{font-size:14px;color:#b9c0ff;font-weight:800}
+.code{font:800 clamp(24px,5.4vw,54px)/1.2 "JetBrains Mono",monospace;color:#fff;word-break:break-all;letter-spacing:.02em}
+.ch{display:inline-block;animation:pop .35s both;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0;transform:translateY(-.4em) scale(.6)}}
+@media(prefers-reduced-motion:reduce){.ch{animation:none}}
+.k-n{color:var(--sun)}.k-y{color:var(--coral)}.k-l{color:var(--mint)}.k-j{color:var(--junk)}
+.plain .ch{color:#fff}
+.who{text-align:center}
+.who svg{width:100%;max-width:190px;display:block;margin:0 auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.2))}
+.who b{display:block;font:800 20px "Baloo 2",sans-serif;margin-top:6px}
+.who span{font-size:14px;color:#dfe3ff}
+.main{padding:clamp(20px,3vw,40px) max(5vw,16px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.card+.card{margin-top:18px}
+.muted{color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opts button{justify-content:flex-start;text-align:start;min-height:56px;font-size:17px}
+.opts button.ok{background:var(--mint);border-color:var(--mint);color:#08251a}
+.opts button.bad{background:var(--coral);border-color:var(--coral);color:#fff}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button:disabled:not(.ok):not(.bad){opacity:.55}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:800 28px "Baloo 2",sans-serif;line-height:1.1}
+.stat small{color:var(--mute);font-weight:700}
+.hint{background:color-mix(in srgb,var(--sun) 28%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px}
+.feedback{font-weight:800;margin-top:14px;min-height:1.5em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:800}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+td code{font:800 17px "JetBrains Mono",monospace;background:var(--screen);padding:2px 8px;border-radius:8px;overflow-wrap:anywhere}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mode{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.mode p{margin:0;flex:1}
+.mode .mini{font:800 15px "JetBrains Mono",monospace;background:var(--screen);color:var(--mint);border-radius:10px;padding:6px 10px;word-break:break-all}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,textarea{font:16px Nunito,sans-serif;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;font-family:"JetBrains Mono",monospace;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lv button{padding:8px 4px;font-size:14px;flex-direction:column;gap:0}
+.lv button b{font:800 20px "Baloo 2",sans-serif}
+.lv button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.check{display:flex;gap:10px;align-items:center;font-weight:800;margin-top:16px}
+.check input{width:24px;min-height:24px;height:24px}
+.list{list-style:none;padding:0;margin:10px 0 0}
+.list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.list code{font:800 15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.err{color:var(--coral);font-weight:800;min-height:1.5em;margin-top:8px}
+.big{font:800 clamp(56px,12vw,110px)/1 "Baloo 2",sans-serif;color:var(--sun)}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.who svg{max-width:120px}.opts{grid-template-columns:minmax(0,1fr)}.lv button span{display:none}.pair{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><a href="#">Who's Behind the Code?</a></h1>
+  <nav id="nav">
+    <button data-go="play">Play built-in codes</button>
+    <button data-go="friend">Play a friend's code</button>
+    <button data-go="make">Make your code</button>
+  </nav>
+</header>
+
+<section id="v-home">
+  <div class="band"><div class="wrap stage">
+    <div class="screen"><div class="label">Somebody made this password. Who are they?</div><div class="code" id="heroCode"></div><div class="label" id="heroWho">&nbsp;</div></div>
+    <div class="who" id="heroFace"></div>
+  </div></div>
+  <div class="main"><div class="wrap">
+    <p style="max-width:68ch;font-size:18px;margin-top:0">Every code is a tiny portrait. Someone who knows nothing about computers writes <b>jim2016icecreamgiraffe</b>: name, birth year, favourite things. A real hacker hides the same facts inside something like <b>x3n0m0r#-3@g/</b>. Read the code and work out who made it.</p>
+    <div class="modes">
+      <div class="card mode"><h3>Play built-in codes</h3><div class="mini">p4t_1948_kn1tt1ng_c4ts</div><p class="muted">Crack five codes from our cast of characters, from easy newbies to elite hackers.</p><button class="go" data-go="play">Start a round</button></div>
+      <div class="card mode"><h3>Play a friend's code</h3><div class="mini">WHO1-eyJu…</div><p class="muted">Paste the share key a friend sent you and guess who they made.</p><button data-go="friend">Paste a key</button></div>
+      <div class="card mode"><h3>Make your code</h3><div class="mini">m1j#61-1ccrm/9rff</div><p class="muted">Describe yourself or a made-up person. We build the code, or you write your own.</p><button data-go="make">Make one</button></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="v-play" hidden>
+  <div class="band"><div class="wrap stage">
+    <div class="screen"><div class="label" id="pLabel"></div><div class="code" id="pCode"></div><div class="legend" id="pLegend" hidden><span><i style="background:var(--sun)"></i>Name</span><span><i style="background:var(--coral)"></i>Birth year</span><span><i style="background:var(--mint)"></i>Likes</span><span><i style="background:var(--junk)"></i>Decoration</span></div></div>
+    <div class="who" id="pFace"></div>
+  </div></div>
+  <div class="main"><div class="wrap grid">
+    <div id="pBody"></div>
+    <aside class="card">
+      <div class="stats">
+        <div class="stat"><small>Code</small><b id="sRound"></b></div>
+        <div class="stat"><small>Score</small><b id="sScore"></b></div>
+        <div class="stat"><small>Right answers</small><b id="sRight"></b></div>
+        <div class="stat"><small>Best score</small><b id="sBest"></b></div>
+      </div>
+      <p class="muted" style="font-size:14px;margin-bottom:0">Harder codes are worth more. A hint halves that question's points.</p>
+    </aside>
+  </div></div>
+</section>
+
+<section id="v-make" hidden>
+  <div class="band"><div class="wrap stage">
+    <div class="screen"><div class="label">Your code</div><div class="code" id="mCode"></div><div class="legend" id="mLegend"><span><i style="background:var(--sun)"></i>Name</span><span><i style="background:var(--coral)"></i>Birth year</span><span><i style="background:var(--mint)"></i>Likes</span><span><i style="background:var(--junk)"></i>Decoration</span></div></div>
+    <div class="who" id="mFace"></div>
+  </div></div>
+  <div class="main"><div class="wrap grid">
+    <form class="card" id="mForm" autocomplete="off">
+      <h2>Who is this person?</h2>
+      <p class="muted" style="margin:6px 0 0">You or someone you made up. The code changes as you type.</p>
+      <div class="pair">
+        <div><label for="fName">Name</label><input id="fName" maxlength="16" value="Jim"></div>
+        <div><label for="fAge">Age</label><input id="fAge" type="number" min="3" max="110" value="10" inputmode="numeric"></div>
+      </div>
+      <label>How good with computers?</label>
+      <div class="lv" id="fLv"></div>
+      <p class="muted" id="fLvDesc" style="margin:8px 0 0;font-size:15px"></p>
+      <label>Things they like (one to three)</label>
+      <div class="pair"><input id="fL1" maxlength="18" value="ice cream" aria-label="First thing they like"><input id="fL2" maxlength="18" value="giraffe" aria-label="Second thing they like"><input id="fL3" maxlength="18" aria-label="Third thing they like" placeholder="optional"></div>
+      <div class="row"><button type="button" id="mRemix">Remix the code</button></div>
+      <label class="check"><input type="checkbox" id="fOwn"> I'll write my own code</label>
+      <input id="fCode" maxlength="40" hidden aria-label="Your own code" placeholder="type your secret-ish code">
+      <div class="err" id="mErr"></div>
+      <div class="row"><button type="button" class="go" id="mPlay">Play it now</button><button type="button" id="mSave">Save to my codes</button></div>
+    </form>
+    <aside>
+      <div class="card"><h3>Share key</h3><p class="muted" style="font-size:15px">Send this to a friend. They paste it into “Play a friend's code”.</p><textarea id="mKey" readonly aria-label="Share key"></textarea><div class="row"><button id="mCopy">Copy key</button><span id="mCopied" class="muted"></span></div></div>
+      <div class="card"><h3>My codes</h3><ul class="list" id="mList"></ul><div class="row"><button id="mPlayAll" class="go">Play all my codes</button></div></div>
+    </aside>
+  </div></div>
+</section>
+
+<section id="v-friend" hidden>
+  <div class="band"><div class="wrap"><h2>Play a friend's code</h2><p style="margin:8px 0 0;max-width:60ch">Paste one share key, or several (one per line) to play them in a row.</p></div></div>
+  <div class="main"><div class="wrap" style="max-width:760px">
+    <div class="card">
+      <label for="kIn" style="margin-top:0">Share key</label>
+      <textarea id="kIn" placeholder="WHO1-..."></textarea>
+      <div class="err" id="kErr"></div>
+      <div class="row"><button class="go" id="kGo">Crack it</button><button id="kTry">Try an example key</button></div>
+    </div>
+  </div></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const YEAR=new Date().getFullYear();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LV=[['Newbie','Knows nothing about computers: plain words, all squashed together.'],['Learner','Knows a bit: capital letters, short year, an exclamation mark.'],['Gamer','Swaps vowels for numbers (a→4, e→3, i→1, o→0) and uses underscores.'],['Hacker','Writes words backwards, drops vowels, scatters symbols, shuffles the order.'],['Elite','Chops words, random capitals, @ ! $ swaps, decoy symbols, everything shuffled.']];
+const ROSTER=[
+ {n:'Jim',a:10,t:1,l:['ice cream','giraffe']},{n:'Pat',a:78,t:1,l:['knitting','cats']},{n:'Omar',a:9,t:1,l:['dinosaurs','lego']},
+ {n:'Ava',a:13,t:2,l:['football','pizza']},{n:'Lucy',a:35,t:2,l:['gardening','tea']},{n:'Bert',a:66,t:2,l:['crosswords','trains']},
+ {n:'Marcus',a:16,t:3,l:['minecraft','sharks']},{n:'Mei',a:19,t:3,l:['anime','dumplings']},{n:'Theo',a:45,t:3,l:['fishing','guitar']},
+ {n:'Priya',a:24,t:4,l:['chess','robots']},{n:'Felix',a:28,t:4,l:['skateboard','coffee']},{n:'Sanne',a:52,t:4,l:['astronomy','bicycles']},
+ {n:'Zed',a:31,t:5,l:['xenomorph','galaxy']},{n:'Nova',a:22,t:5,l:['vampires','synths']},{n:'Kai',a:14,t:5,l:['penguins','rockets']},{n:'Rex',a:40,t:5,l:['volcanoes','tacos']}];
+const NAMES=ROSTER.map(p=>p.n).concat(['Sophie','Leo','Noah','Emma','Finn','Ruby','Ivy','Max','Zara','Ben','Lily','Sam','Mila','Jack','Nina','Oscar','Yara','Hugo','Elle','Tom','Rosa','Ali','Jade','Otto']);
+const LIKES=['ice cream','giraffe','knitting','cats','dinosaurs','lego','football','pizza','gardening','tea','crosswords','trains','minecraft','sharks','anime','dumplings','fishing','guitar','chess','robots','skateboard','coffee','astronomy','bicycles','xenomorph','galaxy','vampires','synths','penguins','rockets','volcanoes','tacos','horses','pancakes','dragons','basketball','painting','unicorns','spaghetti','ninjas','owls','cupcakes','tennis','pirates','frogs','karate','cookies','dolphins','zombies','baking'];
+
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clean=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const cap=w=>w?w[0].toUpperCase()+w.slice(1):'';
+const camel=s=>String(s).toLowerCase().split(/[^a-z0-9]+/).map(cap).join('');
+const rev=s=>[...s].reverse().join('');
+const swap=(s,m,r,p=1)=>[...s].map(c=>m[c]&&(!r||r()<p)?m[c]:c).join('');
+const L3={a:'4',e:'3',i:'1',o:'0'},L4={s:'$',t:'7',g:'9',e:'3',o:'0'},L5={a:'@',e:'3',i:'!',o:'0',s:'$',t:'7',g:'9',b:'8',l:'1'};
+const devowel=s=>s[0]+s.slice(1).replace(/[aeiou]/g,'');
+const TIPS={
+ 1:{n:'Their name is written plainly, all in small letters.',y:'Look for a four-digit year: that is when they were born.',l:'The things they like are just written out with no spaces.'},
+ 2:{n:'Their name starts with a capital letter.',y:'Only the last two digits of their birth year are there.',l:'Each thing they like starts with a capital letter.'},
+ 3:{n:'Their name has vowels swapped for numbers: 4=a, 3=e, 1=i, 0=o.',y:'The full birth year sits between underscores.',l:'Liked things use the same number swaps: 4=a, 3=e, 1=i, 0=o.'},
+ 4:{n:'Their name is written backwards, with $=s, 7=t, 9=g, 3=e, 0=o.',y:'Two digits of their birth year, written backwards.',l:'Liked things keep the first letter but lose their other vowels.'},
+ 5:{n:'Only the first three letters of their name are there, in a disguise: @=a, 3=e, !=i, 0=o, $=s, 7=t.',y:'Two digits of their birth year are hiding, maybe backwards.',l:'Liked things are chopped short and disguised with @ ! $ 3 0 7 9, and random capitals.'}};
+
+function build(p,v){
+ const r=rng(hash(JSON.stringify([p.n,p.a,p.t,p.l,v||0])));
+ const pick=a=>a[Math.floor(r()*a.length)];
+ const yr=String(YEAR-p.a).padStart(4,'0'),yy=yr.slice(2),nm=clean(p.n)||'x',ls=p.l.filter(l=>clean(l));
+ const S=(t,k,src,how)=>({t,k,src,how}),J=t=>S(t,'j','','just decoration');
+ if(p.t==1)return[S(nm,'n',p.n,'name, in small letters'),S(yr,'y',yr,'birth year'),...ls.map(l=>S(clean(l),'l',l,'a thing they like, spaces removed'))];
+ if(p.t==2){const o=[S(cap(nm),'n',p.n,'name with a capital'),S(yy,'y',yr,'last two digits of the birth year'),...ls.map(l=>S(camel(l),'l',l,'a thing they like, with capitals'))];o.push(J(pick(['!','!!','?','*'])));return o}
+ if(p.t==3){const o=[S(swap(nm,L3),'n',p.n,'name with vowels as numbers'),J('_'),S(yr,'y',yr,'birth year')];ls.forEach(l=>o.push(J('_'),S(swap(clean(l),L3),'l',l,'a liked thing with vowels as numbers')));return o}
+ const parts=[];
+ if(p.t==4){parts.push(S(swap(rev(nm),L4),'n',p.n,'name backwards'),S(rev(yy),'y',yr,'last two year digits, backwards'),...ls.map(l=>S(swap(devowel(clean(l)),L4),'l',l,'a liked thing without vowels')))}
+ else{const b=r()<.5;parts.push(S([...swap(nm.slice(0,3),L5,r,.75)].map(c=>r()<.35?c.toUpperCase():c).join(''),'n',p.n,'first three letters of the name, disguised'),S(b?rev(yy):yy,'y',yr,b?'last two year digits, backwards':'last two year digits'));
+  ls.forEach(l=>{const w=clean(l).slice(0,4+Math.floor(r()*4));parts.push(S([...swap(w,L5,r,.7)].map(c=>r()<.3?c.toUpperCase():c).join(''),'l',l,'a liked thing, chopped and disguised'))});
+  parts.push(J(pick(['#','%','^','&','~','/'])))}
+ const o=[];shuffle(parts,r).forEach((s,i)=>{if(i)o.push(J(pick(p.t==4?['#','-','/','.','*','~']:['#','-','@','/','%','&','^','+','=','.'])));o.push(s)});
+ if(p.t==5&&r()<.6)o.push(J(pick(['/','!','#','~'])));
+ return o;
+}
+const segs=p=>p.c?null:build(p,p.v);
+const codeOf=p=>p.c||build(p,p.v).map(s=>s.t).join('');
+const strip=(p,colour)=>{const sg=segs(p);let i=0;if(!sg||!colour)return[...codeOf(p)].map(c=>`<span class="ch" style="--d:${i++*35}ms">${esc(c)}</span>`).join('');return sg.map(s=>[...s.t].map(c=>`<span class="ch k-${s.k}" style="--d:${i++*35}ms">${esc(c)}</span>`).join('')).join('')};
+
+function face(p,hide){
+ if(hide)return`<svg viewBox="0 0 120 130" role="img" aria-label="Mystery person"><circle cx="60" cy="62" r="56" fill="#ffffff22"/><path d="M20 130Q20 88 60 88Q100 88 100 130Z" fill="#0b0f3a"/><circle cx="60" cy="54" r="27" fill="#0b0f3a"/><text x="60" y="66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="34" font-weight="800" fill="#ffd23f">?</text></svg>`;
+ const r=rng(hash(clean(p.n)+p.a)),pk=a=>a[Math.floor(r()*a.length)];
+ const skin=pk(['#f6d3b3','#eab88d','#c98d60','#8d5a3b','#5e3b25']),hair=p.a>=62?pk(['#e4e4e4','#c4c4c4','#a9a9a9']):pk(['#2b1a12','#5a3420','#b5651d','#e6c15a','#1c1c1c','#c0392b']),top=pk(['#ff5a36','#2fd08c','#ffd23f','#7b61ff','#28b5f5','#ff7ab6']),st=Math.floor(r()*3);
+ const back=st==1?`<rect x="31" y="40" width="58" height="48" rx="14" fill="${hair}"/>`:'',bun=st==2?`<circle cx="60" cy="22" r="11" fill="${hair}"/>`:'';
+ const eyes=p.t==5?`<rect x="38" y="48" width="44" height="11" rx="5" fill="#11143a"/><rect x="42" y="50" width="12" height="3" rx="1.5" fill="#fff8"/>`:`<circle cx="50" cy="54" r="3.2" fill="#11143a"/><circle cx="70" cy="54" r="3.2" fill="#11143a"/>`+(p.t==4?`<g fill="none" stroke="#11143a" stroke-width="2.4"><circle cx="50" cy="54" r="8"/><circle cx="70" cy="54" r="8"/><path d="M58 54h4"/></g>`:'');
+ const cheeks=p.a<14?`<circle cx="43" cy="64" r="4.5" fill="#ff7ab655"/><circle cx="77" cy="64" r="4.5" fill="#ff7ab655"/>`:'';
+ const lines=p.a>=60?`<path d="M40 44q5-3 10 0M70 44q5-3 10 0" stroke="#11143a55" stroke-width="2" fill="none"/>`:'';
+ const hood=p.t>=3?`<path d="M34 92Q60 108 86 92" stroke="#0003" stroke-width="5" fill="none"/>`:'';
+ return`<svg viewBox="0 0 120 130" role="img" aria-label="Picture of ${esc(p.n)}"><circle cx="60" cy="62" r="56" fill="#ffffff22"/>${back}<path d="M20 130Q20 88 60 88Q100 88 100 130Z" fill="${top}"/>${hood}<rect x="52" y="74" width="16" height="16" fill="${skin}"/><circle cx="60" cy="56" r="26" fill="${skin}"/><path d="M60 82a26 26 0 0 0 22-12a26 26 0 0 1-44 0a26 26 0 0 0 22 12Z" fill="#0001"/>${bun}<path d="M33 54Q33 26 60 26Q87 26 87 54Q80 38 62 38Q44 40 33 54Z" fill="${hair}"/>${lines}${eyes}${cheeks}<path d="M51 66q9 7 18 0" stroke="#11143a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+const blurb=p=>`${esc(p.n)}, ${p.a} · ${LV[p.t-1][0]}`;
+
+/* share keys */
+const enc=p=>'WHO1-'+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function valid(p){if(!p||typeof p!='object')return null;const n=String(p.n||'').slice(0,16).trim(),a=Math.round(+p.a),t=Math.round(+p.t),l=(Array.isArray(p.l)?p.l:[]).map(x=>String(x).slice(0,18).trim()).filter(x=>clean(x)).slice(0,3);if(!clean(n)||!(a>=3&&a<=110)||!(t>=1&&t<=5)||!l.length)return null;const o={n,a,t,l};if(p.c){const c=String(p.c).slice(0,40);if(c.trim())o.c=c}if(p.v)o.v=Math.abs(Math.round(+p.v))||0;return o}
+function dec(k){try{let b=k.trim().replace(/^WHO1-/,'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return valid(JSON.parse(decodeURIComponent(escape(atob(b)))))}catch(e){return null}}
+
+/* views */
+const VIEWS=['home','play','make','friend'];
+function show(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';if(v=='play'&&!G)startRun(shuffle(ROSTER).slice(0,5),'Built-in round');VIEWS.forEach(x=>$('#v-'+x).hidden=x!=v);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==v));if(v=='play')renderPlay();if(v=='make')renderMake();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go=='play'){startRun(shuffle(ROSTER).slice(0,5),'Built-in round')}go(b.dataset.go)});
+const go=v=>{if(location.hash=='#'+v)show();else location.hash=v};
+window.addEventListener('hashchange',show);
+
+/* hero */
+let hi=0;const heroOrder=shuffle(ROSTER).sort((a,b)=>a.t-b.t);
+function hero(){const p=heroOrder[hi++%heroOrder.length];$('#heroCode').innerHTML=strip(p,false);$('#heroFace').innerHTML=face(p,true);$('#heroWho').innerHTML='&nbsp;';setTimeout(()=>{$('#heroCode').classList.remove('plain');$('#heroCode').innerHTML=strip(p,true);$('#heroFace').innerHTML=face(p)+`<b>${esc(p.n)}</b><span>${p.a} · ${LV[p.t-1][0]}</span>`;$('#heroWho').textContent=`${p.n}, age ${p.a}, likes ${p.l.join(' and ')}`},2600)}
+hero();setInterval(()=>{if(!$('#v-home').hidden)hero()},5200);
+
+/* game */
+let G=null;let best=store.get('wbc-best',0);
+const QS=['n','a','l','t'];
+function startRun(list,title){G={list,title,i:0,q:0,score:0,right:0,asked:0};newCode()}
+function newCode(){const p=G.list[G.i];G.p=p;G.q=0;G.hit=0;G.used=false;G.like=p.l[Math.floor(Math.random()*p.l.length)];G.opts=QS.map(k=>makeOpts(p,k));G.done=false;G.ans=null;G.hint=false}
+function makeOpts(p,k){
+ if(k=='n')return shuffle([p.n,...shuffle(NAMES.filter(x=>clean(x)!=clean(p.n))).slice(0,3)]).map(x=>({v:x,ok:x==p.n,t:x}));
+ if(k=='a'){const s=new Set([p.a]);for(const d of shuffle([-14,-9,-6,-4,-3,3,4,6,9,14,21,30]))if(s.size<4&&p.a+d>=4&&p.a+d<=100)s.add(p.a+d);return shuffle([...s]).map(a=>({v:a,ok:a==p.a,t:`${a}, born ${YEAR-a}`}))}
+ if(k=='l'){const own=p.l.map(clean);return shuffle([G.like,...shuffle(LIKES.filter(x=>!own.includes(clean(x)))).slice(0,3)]).map(x=>({v:x,ok:x==G.like,t:x}))}
+ return LV.map((l,i)=>({v:i+1,ok:i+1==p.t,t:`${i+1}. ${l[0]}`}))}
+const QTEXT={n:'Whose code is this?',a:'How old are they?',l:'Which of these do they like?',t:'How good are they with computers?'};
+const worth=()=>50+25*(G.p.t-1);
+function hintText(){const p=G.p,k=QS[G.q];if(k=='t')return'Plain words means a Newbie. Capitals = Learner. Number swaps and underscores = Gamer. Backwards words and symbols = Hacker. Chopped, shuffled chaos = Elite.';
+ if(!p.c)return TIPS[p.t][k=='a'?'y':k];
+ if(k=='n')return`Their name starts with “${esc(p.n[0].toUpperCase())}”.`;if(k=='a')return`They were born in the ${Math.floor((YEAR-p.a)/10)*10}s.`;return`It starts with “${esc(G.like[0])}”.`}
+function renderPlay(){
+ if(!G)return;const p=G.p;
+ $('#pLabel').textContent=`${G.title} · code ${G.i+1} of ${G.list.length}`;
+ $('#sRound').textContent=`${G.i+1}/${G.list.length}`;$('#sScore').textContent=G.score;$('#sRight').textContent=`${G.right}/${G.asked}`;$('#sBest').textContent=best;
+ if(G.end){$('#pCode').innerHTML=`<span class="big">${G.score}</span>`;$('#pLegend').hidden=true;$('#pFace').innerHTML='';
+  $('#pBody').innerHTML=`<div class="card"><h2>${G.score>=best&&G.score>0?'New best score!':'Round over'}</h2><p>You got <b>${G.right} of ${G.asked}</b> answers right and scored <b>${G.score}</b> points. Your best is ${best}.</p><div class="row"><button class="go" data-go="play">Play another round</button><button data-go="make">Make your own code</button></div></div>`;return}
+ const code=$('#pCode');if(code.dataset.k!=G.i+'|'+G.done){code.dataset.k=G.i+'|'+G.done;code.innerHTML=strip(p,G.done)}
+ $('#pLegend').hidden=!(G.done&&!p.c);
+ $('#pFace').innerHTML=G.done?face(p)+`<b>${esc(p.n)}</b><span>${p.a} · ${LV[p.t-1][0]}</span>`:face(p,true);
+ if(G.done){const sg=segs(p);
+  $('#pBody').innerHTML=`<div class="card"><h2>It was ${esc(p.n)}!</h2><p style="margin-bottom:0">${esc(p.n)} is ${p.a} (born ${YEAR-p.a}), computer level <b>${LV[p.t-1][0]}</b>, and likes ${p.l.map(esc).join(', ')}. You got <b>${G.hit} of 4</b> on this code.</p>`+
+  (sg?`<table><thead><tr><th>Piece</th><th>What it means</th></tr></thead><tbody>${sg.filter(s=>s.k!='j').map(s=>`<tr><td><code class="k-${s.k}">${esc(s.t)}</code></td><td>${esc(s.src)} <span class="muted">· ${esc(s.how)}</span></td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(p.n)} wrote this code by hand.</p>`)+
+  `<div class="row"><button class="go" id="pNext">${G.i+1<G.list.length?'Next code':'See my score'}</button></div></div>`;
+  $('#pNext').onclick=()=>{if(G.i+1<G.list.length){G.i++;newCode()}else{G.end=true;if(G.score>best){best=G.score;store.set('wbc-best',best)}}renderPlay();window.scrollTo(0,0)};return}
+ const k=QS[G.q],o=G.opts[G.q];
+ $('#pBody').innerHTML=`<div class="card"><p class="muted" style="margin:0 0 4px;font-weight:800">Question ${G.q+1} of 4 · worth ${G.hint?worth()/2:worth()}</p><h2>${QTEXT[k]}</h2><div class="opts">${o.map((x,i)=>`<button data-i="${i}" ${G.ans!=null?'disabled':''} class="${G.ans!=null?(x.ok?'ok':i==G.ans?'bad':''):''}">${esc(x.t)}</button>`).join('')}</div>${G.hint?`<div class="hint">${hintText()}</div>`:''}<div class="feedback" aria-live="polite">${G.ans==null?'':o[G.ans].ok?'Correct!':'Not quite. The right answer is lit up.'}</div><div class="row">${G.ans==null?(G.hint?'':'<button id="pHint">Give me a hint</button>'):`<button class="go" id="pOn">${G.q<3?'Next question':'Reveal who it is'}</button>`}</div></div>`;
+ document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(G.ans!=null)return;G.ans=+b.dataset.i;G.asked++;if(o[G.ans].ok){G.right++;G.hit++;G.score+=G.hint?worth()/2:worth()}renderPlay()});
+ const h=$('#pHint');if(h)h.onclick=()=>{G.hint=true;renderPlay()};
+ const n=$('#pOn');if(n)n.onclick=()=>{G.ans=null;G.hint=false;if(G.q<3)G.q++;else G.done=true;renderPlay()};
+}
+
+/* maker */
+let M={t:1,v:0};let mine=store.get('wbc-mine',[]);
+$('#fLv').innerHTML=LV.map((l,i)=>`<button type="button" data-t="${i+1}" aria-pressed="false"><b>${i+1}</b><span>${l[0]}</span></button>`).join('');
+$('#fLv').onclick=e=>{const b=e.target.closest('button');if(b){M.t=+b.dataset.t;M.v=0;renderMake()}};
+const profile=()=>{const p={n:$('#fName').value,a:$('#fAge').value,t:M.t,l:[$('#fL1').value,$('#fL2').value,$('#fL3').value]};if(M.v)p.v=M.v;if($('#fOwn').checked)p.c=$('#fCode').value;return valid(p)};
+function renderMake(){
+ document.querySelectorAll('#fLv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t==M.t));
+ $('#fLvDesc').textContent=LV[M.t-1][1];$('#fCode').hidden=!$('#fOwn').checked;$('#mRemix').disabled=$('#fOwn').checked;
+ const p=profile();
+ if(!p){$('#mErr').textContent=$('#fOwn').checked&&!$('#fCode').value.trim()?'Type your own code, or untick the box.':'Add a name, an age from 3 to 110, and at least one thing they like.';$('#mKey').value='';$('#mCode').innerHTML='';$('#mFace').innerHTML=face({},true);}
+ else{$('#mErr').textContent=$('#fOwn').checked&&!p.c?'Type your own code, or untick the box.':'';$('#mCode').innerHTML=strip(p,true);$('#mLegend').hidden=!!p.c;$('#mFace').innerHTML=face(p)+`<b>${esc(p.n)}</b><span>${p.a} · ${LV[p.t-1][0]}</span>`;$('#mKey').value=enc(p)}
+ $('#mList').innerHTML=mine.length?mine.map((q,i)=>`<li><span><code>${esc(codeOf(q))}</code><br><small class="muted">${blurb(q)}</small></span><span><button data-play="${i}">Play</button> <button data-del="${i}" aria-label="Delete ${esc(q.n)}'s code">Delete</button></span></li>`).join(''):'<li class="muted">Nothing saved yet.</li>';
+ $('#mPlayAll').hidden=!mine.length;
+}
+['#fName','#fAge','#fL1','#fL2','#fL3','#fCode'].forEach(s=>$(s).addEventListener('input',()=>{if(s!='#fCode')M.v=0;renderMake()}));
+$('#fOwn').onchange=()=>{renderMake();if($('#fOwn').checked)$('#fCode').focus()};
+$('#mForm').onsubmit=e=>e.preventDefault();
+$('#mRemix').onclick=()=>{M.v++;renderMake()};
+$('#mPlay').onclick=()=>{const p=profile();if(!p)return renderMake();startRun([p],'Your code');go('play')};
+$('#mSave').onclick=()=>{const p=profile();if(!p)return renderMake();if(!mine.some(q=>enc(q)==enc(p))){mine.unshift(p);mine=mine.slice(0,30);store.set('wbc-mine',mine)}renderMake();$('#mCopied').textContent='Saved.'};
+$('#mList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del!=null){mine.splice(+b.dataset.del,1);store.set('wbc-mine',mine);renderMake()}else{startRun([mine[+b.dataset.play]],'My code');go('play')}};
+$('#mPlayAll').onclick=()=>{startRun(shuffle(mine),'My codes');go('play')};
+$('#mCopy').onclick=async()=>{const t=$('#mKey');if(!t.value)return;try{await navigator.clipboard.writeText(t.value);$('#mCopied').textContent='Copied!'}catch(e){t.select();$('#mCopied').textContent='Selected: press copy on your keyboard.'}};
+
+/* friend */
+$('#kTry').onclick=()=>{$('#kIn').value=enc({n:'Luna',a:12,t:3,l:['owls','pancakes']});$('#kErr').textContent=''};
+$('#kGo').onclick=()=>{const lines=$('#kIn').value.split(/\s+/).filter(Boolean);const ps=lines.map(dec);if(!lines.length){$('#kErr').textContent='Paste a share key first.';return}if(ps.some(p=>!p)){$('#kErr').textContent='That key looks broken. Ask your friend to copy it again.';return}$('#kErr').textContent='';startRun(ps,ps.length>1?"Friends' codes":"Friend's code");go('play')};
+
+show();
+}
+</script>
+</body>
+</html>
