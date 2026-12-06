@@ -1,27 +1,22 @@
-# Who's Behind the Code?
+# The Seating Code
 
-A browser game about passwords as personality portraits. Open `index.html` in any modern browser; there is no build step.
+A browser logic puzzle about personalities and seating plans. Open `index.html` in any modern browser; there is no build step.
 
-Someone who knows nothing about computers makes a code like `jim2016icecreamgiraffe` (name, birth year, favourite things). A real hacker hides the same facts in something like `x3n0m0r#-3@g/`. You meet a person (name, age, how good they are with computers, what they like) and pick the password they really made from four choices.
+Every person has a personality: things they **love** and things they **hate**. From that come friendships and fallings-out:
+
+- Two people who love the same thing are **friends**: they must sit next to each other.
+- If someone hates what another person loves, they are **enemies**: keep them apart.
+
+Seat everyone so every friend sits beside their friend and no enemies are neighbours. Then the first letters of the people, read seat by seat, are the **combination** that opens the lock.
 
 ## Modes
 
-- **Play built-in codes:** meet five random people from a cast of 16 characters, from Newbies to Elite hackers.
-- **Play a friend's code:** paste a share key (`WHO1-...`), or several on separate lines, and guess the password of the person your friend made.
-- **Make your code:** enter a name, age, computer level and up to three likes. The game builds the code live (use **Remix** for another version) or you can write your own. Then play it, save it, or copy the share key for a friend.
+- **Levels:** ten built-in puzzles on a bench, a round table (the seats wrap around) and a classroom (neighbours are beside you or straight across the desk). Levels 1 to 5 list who likes who. From level 6 you are a detective and must work it out from the personality cards. You can still use **Check my seats** (shows hearts and sparks for your current seating) or **Show who likes who**.
+- **Make a puzzle:** pick the table, add 3 to 8 people with their loves and hates (or press **Random people**). The game lists the friendships and fallings-out, tries every possible seating, and tells you whether the puzzle is impossible, too easy, or how many seatings work. It shows one solution. Then play it, save it, or copy a share key.
+- **Play a friend's puzzle:** paste a share key (`SEAT1-...`), or several on separate lines.
 
-## How a round works
+## Controls
 
-Each person comes with four passwords. One is real. The others are near-misses, and each one gets one thing wrong: the wrong birth year, the wrong name, something they don't like, or a style that is too fancy or too simple for how good they are with computers. Harder people are worth more (60 to 140 points). The hint removes two wrong passwords but halves the points. After you choose, the real password is coloured piece by piece and every wrong one says what was wrong with it.
+Tap a person, then tap a seat. Tap a seated person to pick them up again, then tap another seat to swap, or tap the waiting area to stand them up.
 
-## Computer levels
-
-| Level | Style | Example (Jim, 10, ice cream, giraffe) |
-| --- | --- | --- |
-| 1 Newbie | plain words squashed together | `jim2016icecreamgiraffe` |
-| 2 Learner | capitals, short year, `!` | `Jim16IceCreamGiraffe!!` |
-| 3 Gamer | vowels as numbers, underscores | `j1m_2016_1c3cr34m_g1r4ff3` |
-| 4 Hacker | backwards, no vowels, symbols, shuffled | `iccrm-61~9rff~mij` |
-| 5 Elite | chopped, disguised, random capitals, decoys, shuffled | `&&!cECRea^9ir@f#61%j!M` |
-
-Best score and saved codes stay in the browser's local storage.
+Solved levels, your saved puzzles and your unfinished puzzle are kept in the browser's local storage. Built-in levels are generated from fixed seeds and always have a solution.
